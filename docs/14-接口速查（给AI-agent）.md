@@ -136,7 +136,7 @@ curl -b jar.txt $SITE/api/engine/jobs               # 看任务进度
 
 成书失败时任务 `status` 为 `failed`，原因写在 `output` 里（中文）。
 
-## 14.8 封面（200 积分 / 张，成功才扣）
+## 14.8 封面（1000 积分 / 张，成功才扣）
 
 | 用途 | 请求 | 请求体 / 说明 |
 | --- | --- | --- |
@@ -149,7 +149,7 @@ curl -b jar.txt $SITE/api/engine/jobs               # 看任务进度
 
 全站同一时间只做一张封面，忙时会返回 409，过几分钟再试。
 
-## 14.9 有声书（每千字 30 积分，每节通过检查才扣）
+## 14.9 有声书（每千字 150 积分，每节通过检查才扣）
 
 下面的 `<节>` 是节号字符串，如 `"1"`、`"2"`。
 
@@ -166,13 +166,13 @@ curl -b jar.txt $SITE/api/engine/jobs               # 看任务进度
 
 全站一次只配一节，排队是正常的。整章合成自动进行，不收费。
 
-## 14.10 视频（150 积分 / 节，每节通过检查才扣）
+## 14.10 视频（750 积分 / 节，每节通过检查才扣）
 
 | 用途 | 请求 | 请求体 / 说明 |
 | --- | --- | --- |
 | 视频状态 | `GET /api/books/<书id>/video` | |
 | 生成视频（配图 + 字幕） | `POST /api/books/<书id>/video/jobs` | `{"units":["1","2"]}`；要先有这几节的有声书 |
-| 重画一张配图（30 积分） | `POST /api/books/<书id>/video/redo` | `{"unit":"1","image":"<图名>","hint":"想怎么改"}` |
+| 重画一张配图（150 积分） | `POST /api/books/<书id>/video/redo` | `{"unit":"1","image":"<图名>","hint":"想怎么改"}` |
 | 设置画风（免费） | `POST /api/books/<书id>/video/style` | `{"text":"不超过 300 字"}`；空字符串表示恢复默认 |
 | 拼成整章视频（免费） | `POST /api/books/<书id>/video/chapter` | `{"chapter":1}` |
 | 视频2 解说动画（目前免费） | `POST /api/books/<书id>/video/anim` | 一节：`{"unit":"1"}`；一整章：`{"chapter":1}` |
